@@ -1,0 +1,30 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def preorderTraversal(self, root: Optional[TreeNode]) -> List[int]:
+        # Stack
+        # T: O(n)
+        # S: O(n)
+        if not root:
+            return []
+    
+        res = []
+        stack = [(root, False)]
+
+        while stack:
+            curr, visited = stack.pop()
+
+            if curr:
+                if visited:
+                    res.append(curr.val)
+                else:
+                    # Stack is LIFO, push the nodes in reverse order
+                    stack.append((curr.right, False))
+                    stack.append((curr.left, False))
+                    stack.append((curr, True))
+        
+        return res
